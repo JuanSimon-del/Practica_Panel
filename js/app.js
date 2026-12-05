@@ -13,7 +13,7 @@ let productos = [
   },
 ];
 
-function agregarProducto(nombre = "", precio = 0, categoria = "") {
+function agregarProducto(nombre = "", precio = "", categoria = "") {
   const nombreValido = nombre.trim();
   const categoriaValida = categoria.trim().toLowerCase();
   const precioFinal = Number(precio);
@@ -69,3 +69,11 @@ function filtrarCategoria(categoria = "") {
 
   return productosfiltrados;
 }
+
+const obtenerCategoria = (categoria = "") => {
+  const categoriaFinalValida = new Set(productos.map((prod) => prod.categoria));
+  const arrayCategorias = "";
+  arrayDeCategorias = Array.from(categoriaFinalValida); //From pq Set devuelve objeto y hay q convertir a String
+
+  return categoriaFinalValida;
+};
