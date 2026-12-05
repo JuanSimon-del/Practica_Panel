@@ -13,21 +13,21 @@ let productos = [
   },
 ];
 
-function agregarProducto(nombre = "", precio = 0, categoria = "") {
+function agregarProducto(nombre = "", precio = "", categoria = "") {
   const nombreValido = nombre.trim();
   const categoriaValida = categoria.trim().toLowerCase();
   const precioFinal = Number(precio);
 
   if (nombreValido === "") {
-    document.writeln("Nombre invalido");
+    console.log("Nombre inválido");
   }
 
   if (isNaN(precioFinal) || precioFinal <= 0) {
-    document.writeln("El precio tiene que ser mayor a 0");
+    console.log("El precio tiene que ser mayor a 0");
   }
 
   if (categoriaValida === "") {
-    document.writeln("La categoría tiene que ser valida");
+    console.log("La categoría tiene que ser válida");
   }
 
   let banderaProducto = false;
@@ -53,3 +53,27 @@ function agregarProducto(nombre = "", precio = 0, categoria = "") {
   productos.push(nuevoProducto);
   return nuevoProducto;
 }
+
+function filtrarCategoria(categoria = "") {
+  if (categoria === "todas") {
+    return productos;
+  }
+
+  let productosfiltrados = [];
+
+  for (let i = 0; i < productos.length; i++) {
+    if (productos[i].categoria.toLowerCase() === categoria.toLowerCase()) {
+      productosfiltrados.push(productos[i]);
+    }
+  }
+
+  return productosfiltrados;
+}
+
+const obtenerCategoria = (categoria = "") => {
+  const categoriaFinalValida = new Set(productos.map((prod) => prod.categoria));
+  const arrayCategorias = "";
+  arrayDeCategorias = Array.from(categoriaFinalValida); //From pq Set devuelve objeto y hay q convertir a String
+
+  return categoriaFinalValida;
+};
