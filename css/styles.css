@@ -1,4 +1,21 @@
-* {
-  margin: 0;
-  display: flex;
+.pie-pagina {
+  background-color: black;
+  color: white;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+.grupo-1 {
+  color: white;
+}
+
+.grupo-2 {
+  text-align: center;
+  border-top: 1px solid gray;
+  padding-top: 10px;
+  margin-top: 15px;
+}
+
+.grupo-2 p {
+  color: white;
 }

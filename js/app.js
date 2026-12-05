@@ -19,15 +19,15 @@ function agregarProducto(nombre = "", precio = "", categoria = "") {
   const precioFinal = Number(precio);
 
   if (nombreValido === "") {
-    document.writeln("Nombre invalido");
+    console.log("Nombre inválido");
   }
 
   if (isNaN(precioFinal) || precioFinal <= 0) {
-    document.writeln("El precio tiene que ser mayor a 0");
+    console.log("El precio tiene que ser mayor a 0");
   }
 
   if (categoriaValida === "") {
-    document.writeln("La categoría tiene que ser valida");
+    console.log("La categoría tiene que ser válida");
   }
 
   let banderaProducto = false;
