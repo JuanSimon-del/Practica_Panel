@@ -53,3 +53,19 @@ function agregarProducto(nombre = "", precio = 0, categoria = "") {
   productos.push(nuevoProducto);
   return nuevoProducto;
 }
+
+function filtrarCategoria(categoria = "") {
+  if (categoria === "todas") {
+    return productos;
+  }
+
+  let productosfiltrados = [];
+
+  for (let i = 0; i < productos.length; i++) {
+    if (productos[i].categoria.toLowerCase() === categoria.toLowerCase()) {
+      productosfiltrados.push(productos[i]);
+    }
+  }
+
+  return productosfiltrados;
+}
