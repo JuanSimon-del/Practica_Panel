@@ -13,6 +13,26 @@ let productos = [
   },
 ];
 
+const guardarDatosLocalStorage = () => {
+  const productosString = JSON.stringify(productos);
+  localStorage.setItem("productos", productosString);
+};
+
+const cargarDatosLocalStorage = () => {
+  try {
+    const productosGuardados = localStorage.getItem("productos");
+    if (productosGuardados) {
+      productos = JSON.parse(productosGuardados);
+    } else {
+      guardarDatosLocalStorage();
+    }
+  } catch (error) {
+    console.error("Error al leer localStorage", error);
+  }
+};
+
+cargarDatosLocalStorage();
+
 function agregarProducto(nombre = "", precio = "", categoria = "") {
   const nombreValido = nombre.trim();
   const categoriaValida = categoria.trim().toLowerCase();
@@ -40,7 +60,8 @@ function agregarProducto(nombre = "", precio = "", categoria = "") {
       banderaProducto = true;
     }
     if (banderaProducto) {
-      document.writeln("Ya existe un Producto Identico");
+      console.log("Ya existe un Producto Identico");
+      return;
     }
   }
 
@@ -54,6 +75,7 @@ function agregarProducto(nombre = "", precio = "", categoria = "") {
   };
 
   productos.push(nuevoProducto);
+  guardarDatosLocalStorage();
   return nuevoProducto;
 }
 
