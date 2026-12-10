@@ -20,14 +20,17 @@ function agregarProducto(nombre = "", precio = "", categoria = "") {
 
   if (nombreValido === "") {
     console.log("Nombre inválido");
+    return;
   }
 
   if (isNaN(precioFinal) || precioFinal <= 0) {
     console.log("El precio tiene que ser mayor a 0");
+    return;
   }
 
   if (categoriaValida === "") {
     console.log("La categoría tiene que ser válida");
+    return;
   }
 
   let banderaProducto = false;
@@ -72,8 +75,7 @@ function filtrarCategoria(categoria = "") {
 
 const obtenerCategoria = (categoria = "") => {
   const categoriaFinalValida = new Set(productos.map((prod) => prod.categoria));
-  const arrayCategorias = "";
-  arrayDeCategorias = Array.from(categoriaFinalValida); //From pq Set devuelve objeto y hay q convertir a String
+  const arrayDeCategorias = Array.from(categoriaFinalValida);
 
-  return categoriaFinalValida;
+  return arrayDeCategorias;
 };
