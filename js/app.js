@@ -137,9 +137,7 @@ const llenarSelect = () => {
       )
       .join("");
 };
-
-const manejarEnvioFormulario = (e) => {
-  alert("Evento Ejecutandose...");
+formProducto.addEventListener("submit", (e) => {
   e.preventDefault();
 
   const resultado = agregarProducto(
@@ -147,6 +145,7 @@ const manejarEnvioFormulario = (e) => {
     inputPrecio.value,
     inputCategoria.value,
   );
+
   if (typeof resultado === "string") {
     mensajeError.textContent = resultado;
     return;
@@ -156,4 +155,12 @@ const manejarEnvioFormulario = (e) => {
   formProducto.reset();
   llenarSelect();
   llenarTabla(productos);
-};
+});
+
+selectFiltro.addEventListener("change", (e) => {
+  const filtrados = filtrarCategoria(e.target.value);
+  llenarTabla(filtrados);
+});
+
+llenarSelect();
+llenarTabla(productos);
