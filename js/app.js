@@ -149,7 +149,6 @@ const manejarEnvioFormulario = (e) => {
   );
   if (typeof resultado === "string") {
     mensajeError.textContent = resultado;
-    alert("Error...");
     return;
   }
 
