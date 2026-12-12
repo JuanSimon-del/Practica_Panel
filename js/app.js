@@ -101,3 +101,26 @@ const obtenerCategoria = (categoria = "") => {
 
   return arrayDeCategorias;
 };
+
+const formProducto = document.getElementById("form-producto");
+const inputNombre = document.getElementById("input-nombre");
+const inputPrecio = document.getElementById("input-precio");
+const inputCategoria = document.getElementById("input-categoria");
+const mensajeError = document.getElementById("mensaje-error");
+const selectFiltro = document.getElementById("filtro-categoria");
+const listaProductos = document.getElementById("lista-productos");
+
+const llenarTabla = (arrayProductos) => {
+  listaProductos.innerHTML = arrayProductos
+    .map(
+      (prod) => `
+        <tr>
+          <td>${prod.id}</td>
+          <td>${prod.nombre}</td>
+          <td>$${prod.precio}</td>
+          <td>${prod.categoria}</td>
+        </tr>
+      `,
+    )
+    .join("");
+};
