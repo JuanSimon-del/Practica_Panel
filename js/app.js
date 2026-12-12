@@ -124,3 +124,16 @@ const llenarTabla = (arrayProductos) => {
     )
     .join("");
 };
+
+const llenarSelect = () => {
+  const categorias = obtenerCategoria();
+
+  selectFiltro.innerHTML =
+    `<option value="todas">Todas las categorías</option>` +
+    categorias
+      .map(
+        (categoria_final) =>
+          `<option value="${categoria_final}">${categoria_final}</option>`,
+      )
+      .join("");
+};
