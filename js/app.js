@@ -137,3 +137,24 @@ const llenarSelect = () => {
       )
       .join("");
 };
+
+const manejarEnvioFormulario = (e) => {
+  alert("Evento Ejecutandose...");
+  e.preventDefault();
+
+  const resultado = agregarProducto(
+    inputNombre.value,
+    inputPrecio.value,
+    inputCategoria.value,
+  );
+  if (typeof resultado === "string") {
+    mensajeError.textContent = resultado;
+    alert("Error...");
+    return;
+  }
+
+  mensajeError.textContent = "";
+  formProducto.reset();
+  llenarSelect();
+  llenarTabla(productos);
+};
