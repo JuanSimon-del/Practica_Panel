@@ -13,6 +13,26 @@ let productos = [
   },
 ];
 
+const guardarDatosLocalStorage = () => {
+  const productosString = JSON.stringify(productos);
+  localStorage.setItem("productos", productosString);
+};
+
+const cargarDatosLocalStorage = () => {
+  try {
+    const productosGuardados = localStorage.getItem("productos");
+    if (productosGuardados) {
+      productos = JSON.parse(productosGuardados);
+    } else {
+      guardarDatosLocalStorage();
+    }
+  } catch (error) {
+    console.error("Error al leer localStorage", error);
+  }
+};
+
+cargarDatosLocalStorage();
+
 function agregarProducto(nombre = "", precio = "", categoria = "") {
   const nombreValido = nombre.trim();
   const categoriaValida = categoria.trim().toLowerCase();
@@ -40,7 +60,8 @@ function agregarProducto(nombre = "", precio = "", categoria = "") {
       banderaProducto = true;
     }
     if (banderaProducto) {
-      document.writeln("Ya existe un Producto Identico");
+      console.log("Ya existe un Producto Identico");
+      return;
     }
   }
 
@@ -54,6 +75,7 @@ function agregarProducto(nombre = "", precio = "", categoria = "") {
   };
 
   productos.push(nuevoProducto);
+  guardarDatosLocalStorage();
   return nuevoProducto;
 }
 
@@ -79,3 +101,66 @@ const obtenerCategoria = (categoria = "") => {
 
   return arrayDeCategorias;
 };
+
+const formProducto = document.getElementById("form-producto");
+const inputNombre = document.getElementById("input-nombre");
+const inputPrecio = document.getElementById("input-precio");
+const inputCategoria = document.getElementById("input-categoria");
+const mensajeError = document.getElementById("mensaje-error");
+const selectFiltro = document.getElementById("filtro-categoria");
+const listaProductos = document.getElementById("lista-productos");
+
+const llenarTabla = (arrayProductos) => {
+  listaProductos.innerHTML = arrayProductos
+    .map(
+      (prod) => `
+        <tr>
+          <td>${prod.id}</td>
+          <td>${prod.nombre}</td>
+          <td>$${prod.precio}</td>
+          <td>${prod.categoria}</td>
+        </tr>
+      `,
+    )
+    .join("");
+};
+
+const llenarSelect = () => {
+  const categorias = obtenerCategoria();
+
+  selectFiltro.innerHTML =
+    `<option value="todas">Todas las categorías</option>` +
+    categorias
+      .map(
+        (categoria_final) =>
+          `<option value="${categoria_final}">${categoria_final}</option>`,
+      )
+      .join("");
+};
+formProducto.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const resultado = agregarProducto(
+    inputNombre.value,
+    inputPrecio.value,
+    inputCategoria.value,
+  );
+
+  if (typeof resultado === "string") {
+    mensajeError.textContent = resultado;
+    return;
+  }
+
+  mensajeError.textContent = "";
+  formProducto.reset();
+  llenarSelect();
+  llenarTabla(productos);
+});
+
+selectFiltro.addEventListener("change", (e) => {
+  const filtrados = filtrarCategoria(e.target.value);
+  llenarTabla(filtrados);
+});
+
+llenarSelect();
+llenarTabla(productos);
